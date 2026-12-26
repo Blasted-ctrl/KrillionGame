@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Faintest</title>
+  <meta name="description" content="A nightly trivia game where the rarest right answer wins.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><circle cx='8' cy='8' r='6.5' fill='none' stroke='%23c4284a' stroke-width='1.5'/><circle cx='8' cy='8' r='2.5' fill='%2314213a'/></svg>">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <svg id="chart" viewBox="-104 -104 208 208" role="img" aria-label="Star chart of your answers"></svg>
+    <section id="panel"></section>
+  </main>
+  <p id="live" class="hidden" aria-live="polite"></p>
+  <script src="bank.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
