@@ -15,7 +15,7 @@ function Tags({ theme, chosen, onChange }: { theme: Theme; chosen: string[]; onC
     loadTheme(theme).then((questions) => live && setTags(tagsOf(questions)), () => live && setFailed(true));
     return () => void (live = false);
   }, [theme, tries]);
-  if (failed) return <Button className="wide" onClick={() => setTries(tries + 1)}>Couldn't load the choices<small>Tap to try again</small></Button>;
+  if (failed) return <Button className="wide" onClick={() => setTries(tries + 1)}>Couldn't load the choices<small>Try again</small></Button>;
   if (tags.length < 2) return null;
   const count = tags.reduce((sum, [tag, n]) => sum + (chosen.includes(tag) ? n : 0), 0);
   const about = !chosen.length ? "all of it, or choose" : `${count} question${count === 1 ? "" : "s"}${count < 7 ? `, then more ${theme.name}` : ""}`;

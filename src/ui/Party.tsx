@@ -9,7 +9,7 @@ import { AIM_MS, AIM_TIER, lampsFor, type FuseView, type Player } from "../party
 import { hostRoom, joinRoom, MAX_SEATS, REACTIONS, robotRoom, sharedRoom, type Room, type RoomView } from "../party/room";
 import { TIERS } from "../theme";
 import type { Go } from "./App";
-import { Button, CopyButton, mayLeave, Screen, SoundToggle, TierMark, Tuck, useGuard } from "./bits";
+import { Button, CopyButton, mayLeave, Screen, shakeBox, SoundToggle, TierMark, Tuck, useGuard } from "./bits";
 import { useStage } from "./Stage";
 import { ThemePicker } from "./Themes";
 
@@ -217,6 +217,7 @@ const TICK_MS = [620, 420, 260, 140];
 function Game({ room, view, game, reaction, onLobby, onLeave }: { room: Room; view: RoomView; game: FuseView; reaction: RoomView["reaction"]; onLobby: () => void; onLeave: () => void }) {
   const { scene } = useStage();
   const [text, setText] = useState("");
+  const [bad, setBad] = useState(false);
   const input = useRef<HTMLInputElement>(null);
   const ring = useRef<HTMLOListElement>(null);
   const me = room.shared ? game.holder : room.me;
@@ -248,6 +249,8 @@ function Game({ room, view, game, reaction, onLobby, onLeave }: { room: Room; vi
     if (event?.kind === "miss" && event.from === me) {
       sound.reject();
       scene.shake(3, 180);
+      setBad(true);
+      if (!scene.quiet()) shakeBox(input.current);
       input.current?.select();
     }
     if (event?.kind === "clear") sound.saved();
@@ -279,6 +282,7 @@ function Game({ room, view, game, reaction, onLobby, onLeave }: { room: Room; vi
   useEffect(() => {
     if (phase !== "lit" || !mine) return;
     setText("");
+    setBad(false);
     // Scrolling to the box would push the question off a small screen.
     input.current?.focus({ preventScroll: true });
   }, [phase, mine, game.holder]);
@@ -311,7 +315,7 @@ function Game({ room, view, game, reaction, onLobby, onLeave }: { room: Room; vi
     aside = `${nameOf(event.from)} said ${event.answer}`;
   } else if (event?.kind === "lit") news = game.holder === me && !room.shared ? "Your turn" : `${nameOf(game.holder)}'s turn`;
   else if (event?.kind === "pass") news = `${nameOf(event.from)} said ${event.answer}`;
-  else if (event?.kind === "miss") news = event.from === me ? event.why : `${nameOf(event.from)} missed`;
+  else if (event?.kind === "miss") news = event.from !== me ? `${nameOf(event.from)} missed` : event.why ?? (room.shared ? `${nameOf(me)}'s turn` : "Your turn");
   else if (event?.kind === "boom") {
     const lamps = game.players.find((x) => x.id === event.from)?.lamps;
     news = `${nameOf(event.from)} ${event.saved ? "kept a lamp thanks to the hard hat" : lamps ? "lost a lamp" : event.from === me && !room.shared ? "are out" : "is out"}`;
@@ -384,7 +388,7 @@ function Game({ room, view, game, reaction, onLobby, onLeave }: { room: Room; vi
       <div className="dock">
         {mine && phase === "lit" ? (
           <form className="answer" onSubmit={submit}>
-            <input ref={input} value={text} maxLength={60} placeholder={room.shared ? `${nameOf(me)}, name one` : "Name one"} aria-label="Your answer" aria-describedby={asked} autoComplete="off" autoCorrect="off" autoCapitalize="off" spellCheck={false} enterKeyHint="send" onChange={(e) => { sound.key(); setText(e.target.value); }} />
+            <input ref={input} value={text} maxLength={60} placeholder={room.shared ? `${nameOf(me)}, name one` : "Name one"} aria-label="Your answer" aria-describedby={asked} aria-invalid={bad} autoComplete="off" autoCorrect="off" autoCapitalize="off" spellCheck={false} enterKeyHint="send" onChange={(e) => { sound.key(); setBad(false); setText(e.target.value); }} />
             <button className="button main" type="submit">Throw</button>
           </form>
         ) : !playing ? <p className="lead">You're in the next game. This one is already going.</p> : !room.shared && <div className="reactions">{REACTIONS.map((label, n) => <button key={label} type="button" onClick={() => room.send({ t: "react", n })}>{label}</button>)}</div>}

@@ -40,7 +40,7 @@ export type FuseEvent =
   | { kind: "lit" }
   | { kind: "pass"; from: string; to: string; answer: string; tier: number }
   | { kind: "aim"; from: string; answer: string; tier: number }
-  | { kind: "miss"; from: string; why: string }
+  | { kind: "miss"; from: string; why?: string }
   | { kind: "boom"; from: string; saved: boolean; couldHave: string[] }
   | { kind: "clear" }
   | { kind: "over"; winner: string };

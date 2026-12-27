@@ -92,6 +92,10 @@ function Pixels({ width, height, scale, draw, label }: { width: number; height: 
   return <canvas ref={canvas} className="pixels" width={width} height={height} style={{ width: width * scale, height: height * scale }} role={label ? "img" : undefined} aria-label={label} aria-hidden={!label} />;
 }
 
+/** A wrong answer: the box shakes, and stays red until something is typed. */
+export const shakeBox = (box: HTMLElement | null) =>
+  void box?.animate({ transform: [0, -10, 9, -6, 4, 0].map((x) => `translateX(${x}px)`) }, 280);
+
 export const Tuck = ({ hat, mood = "idle", scale = 3 }: { hat: string; mood?: Mood; scale?: number }) =>
   <Pixels width={21} height={28} scale={scale} draw={(ctx) => drawTuck(ctx, 10.5, 27, mood, hat, 0)} />;
 

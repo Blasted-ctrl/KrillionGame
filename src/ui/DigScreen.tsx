@@ -8,7 +8,7 @@ import { digPath } from "../game/path";
 import { getSave, recordDig, recordRound, scoreOf, update, useSave, type Round } from "../game/save";
 import { ERAS, LATE_LINES, TIERS } from "../theme";
 import type { Go } from "./App";
-import { Button, Counter, SoundToggle } from "./bits";
+import { Button, Counter, shakeBox, SoundToggle } from "./bits";
 import { Results } from "./Results";
 import { useStage } from "./Stage";
 
@@ -33,14 +33,16 @@ export function DigScreen({ dig, go }: { dig: Dig; go: Go }) {
   const [count, setCount] = useState(3);
   const [text, setText] = useState("");
   const [note, setNote] = useState("");
+  const [bad, setBad] = useState(false);
   const [choices, setChoices] = useState<Hit[]>([]);
   const [seconds, setSeconds] = useState<number>(save.timer);
   const [left, setLeft] = useState(0);
   const [line, setLine] = useState("");
   const [near, setNear] = useState("");
   const [friend, setFriend] = useState("");
-  /** Nobody answered, so nobody may be there: wait for a tap before the next clock starts. */
+  /** The clock ran out twice with nothing typed, so nobody may be there: stop until someone is. */
   const [idle, setIdle] = useState(false);
+  const unanswered = useRef(0);
   const input = useRef<HTMLInputElement>(null);
   const depth = useRef<HTMLElement>(null);
   const asked = useId();
@@ -55,7 +57,6 @@ export function DigScreen({ dig, go }: { dig: Dig; go: Go }) {
   }, [scene, phase]);
 
   const landed = phase === "landed";
-  const waits = idle || !seconds;
   // While Tuck is still falling, the round he is falling for is already in the list.
   const at = phase === "dig" || landed ? rounds.length - 1 : rounds.length;
   const question = dig.questions[Math.min(at, dig.questions.length - 1)]!;
@@ -87,6 +88,7 @@ export function DigScreen({ dig, go }: { dig: Dig; go: Go }) {
   const clearAnswer = () => {
     setChoices([]);
     setNote("");
+    setBad(false);
   };
 
   /** Carries on from wherever another tab got to, instead of writing over it. */
@@ -149,7 +151,7 @@ export function DigScreen({ dig, go }: { dig: Dig; go: Go }) {
       }
       if (!whole) {
         setLine(pick(LATE_LINES));
-        setIdle(true);
+        setIdle(++unanswered.current > 1);
         finish({ q: question.q, answer: "", tier: -1 });
       }
     };
@@ -170,21 +172,25 @@ export function DigScreen({ dig, go }: { dig: Dig; go: Go }) {
   const submit = (event: FormEvent) => {
     event.preventDefault();
     if (phase !== "ask") return;
+    if (!text.trim()) return;
     const verdict = judge(question, text);
     if (verdict.kind === "hit") return accept(verdict.hit);
     sound.reject();
     scene.reject();
     input.current?.select();
+    if (!scene.quiet()) shakeBox(input.current);
     if (verdict.kind === "unsure") {
-      setNote(verdict.hits.length > 1 ? "Which one did you mean?" : "Is this what you meant?");
+      setNote("Did you mean");
       return setChoices(verdict.hits);
     }
     setChoices([]);
-    setNote(verdict.why);
+    setNote(verdict.why ?? "");
+    setBad(true);
   };
 
   const skip = () => {
-    setLine("Skipped. Tuck pretends not to notice.");
+    setLine("Skipped");
+    unanswered.current = 0;
     finish({ q: question.q, answer: "", tier: -1 });
   };
 
@@ -203,7 +209,9 @@ export function DigScreen({ dig, go }: { dig: Dig; go: Go }) {
 
   useEffect(() => {
     if (!landed) return;
-    const timer = waits ? 0 : setTimeout(() => (document.hidden ? setIdle(true) : next()), LANDED_MS);
+    // In a hidden tab the next clock waits until the player is back.
+    const move = () => (document.hidden ? document.addEventListener("visibilitychange", move, { once: true }) : next());
+    const timer = idle ? 0 : setTimeout(move, LANDED_MS);
     const skip = (event: KeyboardEvent) => {
       if (event.key !== "Enter" || (event.target as Element).closest?.(".hud")) return;
       // Otherwise the same key press would submit the next question's empty box.
@@ -216,8 +224,9 @@ export function DigScreen({ dig, go }: { dig: Dig; go: Go }) {
       clearTimeout(timer);
       clearTimeout(arm);
       removeEventListener("keydown", skip);
+      document.removeEventListener("visibilitychange", move);
     };
-  }, [landed, waits, next]);
+  }, [landed, idle, next]);
 
   if (phase === "done") return <Results dig={dig} rounds={rounds} xpBefore={xpBefore} go={go} />;
 
@@ -279,18 +288,19 @@ export function DigScreen({ dig, go }: { dig: Dig; go: Go }) {
             <h2 id={asked}>{question.q}</h2>
           </section>
           <form className="dock" onSubmit={submit}>
-            <p className={`note ${note ? "shown" : ""}`} role="status">{note}</p>
+            <p className={`note ${note ? "shown" : ""}`} role="status">{note || (bad && <span className="unseen">Wrong</span>)}</p>
             {choices.length > 0 && <div className="choices">{choices.map((hit) => <Button key={hit.answer} onClick={() => accept(hit)}>{hit.answer}</Button>)}</div>}
             <div className="answer">
               {seconds > 0 && <b className="clock" role="timer">{Math.ceil(left / 1000)}</b>}
               <input
-                ref={input} value={text} maxLength={60} placeholder="Name one" aria-label="Your answer" aria-describedby={asked}
+                ref={input} value={text} maxLength={60} placeholder="Name one" aria-label="Your answer" aria-describedby={asked} aria-invalid={bad}
                 autoComplete="off" autoCorrect="off" autoCapitalize="off" spellCheck={false} enterKeyHint="go"
                 onKeyDown={(event) => event.key === "Enter" && event.repeat && event.preventDefault()}
                 onChange={(event) => {
                   sound.key();
                   scene.peck();
                   clearAnswer();
+                  unanswered.current = 0;
                   setText(event.target.value);
                 }}
               />
@@ -308,7 +318,7 @@ export function DigScreen({ dig, go }: { dig: Dig; go: Go }) {
           <span>{line}</span>
           <span className="pills">
             {pills.map((pill) => <span key={String(pill)} className={String(pill).startsWith("Hot") ? "hot" : "near"}>{pill}</span>)}
-            {waits && <span className="near">Tap or press Enter to go on</span>}
+            {idle && <span className="near">Next</span>}
           </span>
         </button>
       )}

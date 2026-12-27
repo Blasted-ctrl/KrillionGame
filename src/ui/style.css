@@ -100,6 +100,7 @@ details p { padding-bottom: 12px; }
 .dock { position: absolute; left: 50%; bottom: 24px; translate: -50% 0; width: min(560px, calc(100% - 32px)); }
 .answer { display: flex; gap: 8px; align-items: stretch; }
 .answer input { flex: 1; min-width: 0; height: 60px; padding: 0 16px; background: var(--ink); color: #2a1614; border: 3px solid var(--edge); border-radius: 6px; font-size: 22px; }
+.answer input[aria-invalid="true"] { border-color: #e2402f; background: #ffd9cf; }
 .answer .button { padding-inline: 24px; font-size: 24px; }
 .clock { width: 60px; display: grid; place-items: center; background: var(--panel); border: 3px solid var(--edge); border-radius: 6px; font: 400 34px/1 var(--pixel); font-variant-numeric: tabular-nums; }
 .fuse-bar, .bar { height: 10px; margin-top: 8px; background: var(--panel); border-radius: 5px; overflow: hidden; }

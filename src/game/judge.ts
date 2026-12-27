@@ -45,7 +45,7 @@ export type Verdict =
   | { kind: "hit"; hit: Hit }
   /** A typo that could be either of these, so the player says which they meant. */
   | { kind: "unsure"; hits: Hit[] }
-  | { kind: "miss"; why: string };
+  | { kind: "miss"; why?: string };
 
 /** Digits, and a Roman numeral on the end. A sequel is never a typo of another sequel. */
 const numbers = (text: string) => (text.toLowerCase().match(/\d+|\b[ivx]+$/g) ?? []).join();
@@ -126,14 +126,14 @@ export function judge(question: Question, text: string): Verdict {
   const { names, extra, wrong, read } = open(question);
   const typed = read(text);
   const { full: { key, words: [first, last, more] }, bare, anyOrder } = typed;
-  if (!key) return { kind: "miss", why: "Type an answer first" };
+  if (!key) return { kind: "miss" };
   const hit = (index: number): Hit => {
     const tier = tierAt(question, index);
     const near = [1, 2].find((gap) => question.items[index + gap] && tierAt(question, index + gap) > tier);
     return { answer: question.items[index]![0]!, tier, ...(near && { near }) };
   };
-  const refuse: Verdict = { kind: "miss", why: "Real, but it doesn't fit this one" };
-  const several: Verdict = { kind: "miss", why: "There are a few of those. Which one?" };
+  const refuse: Verdict = { kind: "miss" };
+  const several: Verdict = { kind: "miss", why: "Which one?" };
 
   const forms = [
     key, key.replace(/s$/, ""), key.replace(/es$/, ""), key.replace(/ies$/, "y"), `${key}s`, key.replace(/y$/, "ies"), bare.key,
@@ -177,5 +177,5 @@ export function judge(question: Question, text: string): Verdict {
   if (found.length === 1 && closest < ASK) return { kind: "hit", hit: hit(found[0]!) };
   if (found.length > 3) return several;
   if (found.length) return { kind: "unsure", hits: found.map(hit) };
-  return { kind: "miss", why: "Not on our list" };
+  return { kind: "miss" };
 }
