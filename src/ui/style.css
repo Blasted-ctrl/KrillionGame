@@ -106,7 +106,6 @@ details p { padding-bottom: 12px; }
 .fuse-bar i, .bar i { display: block; height: 100%; background: var(--lamp); transform-origin: left; }
 .note { min-height: 44px; width: fit-content; margin: 0 auto 8px; padding: 0 16px; display: flex; align-items: center; gap: 12px; border-radius: 6px; opacity: 0; font-size: 18px; }
 .note.shown { opacity: 1; background: #5a1f1a; }
-.note button { min-height: 44px; padding: 0 4px; background: none; border: 0; text-decoration: underline; text-underline-offset: 4px; font: 400 23px/1 var(--pixel); }
 .choices { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 12px; }
 .low::after { content: ""; position: fixed; inset: 0; border: 12px solid #e8402e; opacity: 0.7; pointer-events: none; animation: throb 1s infinite; }
 .low .clock { background: #a32a1e; }

@@ -10,7 +10,6 @@ export interface Round {
   answer: string;
   /** Index into TIERS, or -1 for a miss. */
   tier: number;
-  overruled?: boolean;
 }
 
 export interface CustomPack {
@@ -52,16 +51,13 @@ export interface Save {
   packs: CustomPack[];
   /** Prompts met lately, oldest first, so other questions come up before these do. */
   seen: string[];
-  overruledOn: number;
-  /** Answers the game refused that the player thinks should count. */
-  appeals: { q: string; text: string }[];
 }
 
 const KEY = "paydirt";
 const EMPTY: Save = {
   digs: {}, open: {}, challenges: [], draft: null, lastDay: 0, streak: 0, bestStreak: 0, mercy: { month: "", used: 0 }, best: 0, motherlodes: 0,
   wins: 0, trips: 0, xp: 0, played: { day: 0, runs: 0 }, met: [], hat: "lamp", hatsSeen: ["lamp"], lamp: 0, sound: true,
-  calm: false, timer: 20, name: "", picks: {}, packs: [], seen: [], overruledOn: 0, appeals: [],
+  calm: false, timer: 20, name: "", picks: {}, packs: [], seen: [],
 };
 
 function read(): Save {
@@ -148,7 +144,7 @@ export const markSeen = (q: string) => q.length < 200 && update({ seen: [...stat
 export function recordRound(round: Round) {
   markSeen(round.q);
   const tier = TIERS[round.tier];
-  if (!tier || round.overruled) return;
+  if (!tier) return;
   update({
     met: state.met.includes(tier.critter) ? state.met : [...state.met, tier.critter],
     motherlodes: state.motherlodes + (round.tier === TIERS.length - 1 ? 1 : 0),

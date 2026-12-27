@@ -2,9 +2,8 @@ import { useCallback, useEffect, useId, useRef, useState, type CSSProperties, ty
 import { createPortal } from "react-dom";
 import { METRE } from "../fx/scene";
 import { sound } from "../fx/sound";
-import { today } from "../game/days";
 import type { Dig } from "../game/deal";
-import { judge, tierAt, type Hit } from "../game/judge";
+import { judge, type Hit } from "../game/judge";
 import { digPath } from "../game/path";
 import { getSave, recordDig, recordRound, scoreOf, update, useSave, type Round } from "../game/save";
 import { ERAS, LATE_LINES, TIERS } from "../theme";
@@ -35,21 +34,16 @@ export function DigScreen({ dig, go }: { dig: Dig; go: Go }) {
   const [text, setText] = useState("");
   const [note, setNote] = useState("");
   const [choices, setChoices] = useState<Hit[]>([]);
-  const [refused, setRefused] = useState("");
   const [seconds, setSeconds] = useState<number>(save.timer);
   const [left, setLeft] = useState(0);
   const [line, setLine] = useState("");
   const [near, setNear] = useState("");
   const [friend, setFriend] = useState("");
-  const [missed, setMissed] = useState("");
   /** Nobody answered, so nobody may be there: wait for a tap before the next clock starts. */
   const [idle, setIdle] = useState(false);
   const input = useRef<HTMLInputElement>(null);
   const depth = useRef<HTMLElement>(null);
   const asked = useId();
-
-  // One for each dated dig, and one a day for all the rest.
-  const overruled = dig.day ? rounds.some((round) => round.overruled) : save.overruledOn === today();
 
   // The depth runs live while Tuck falls.
   useEffect(() => {
@@ -92,7 +86,6 @@ export function DigScreen({ dig, go }: { dig: Dig; go: Go }) {
 
   const clearAnswer = () => {
     setChoices([]);
-    setRefused("");
     setNote("");
   };
 
@@ -113,14 +106,11 @@ export function DigScreen({ dig, go }: { dig: Dig; go: Go }) {
 
   const finish = useCallback((round: Round) => {
     if (catchUp()) return;
-    // One treasure they walked past, so every landing teaches something.
-    const deep = question.items.filter((_, i) => tierAt(question, i) === TIERS.length - 1);
-    setMissed(round.tier < 3 && deep.length ? pick(deep)[0]! : "");
     const next = [...rounds, round];
     setRounds(next);
     clearAnswer();
     const tier = TIERS[round.tier];
-    setFriend(tier && !round.overruled && !getSave().met.includes(tier.critter) ? tier.found : "");
+    setFriend(tier && !getSave().met.includes(tier.critter) ? tier.found : "");
     recordRound(round);
     scene.heat = streakOf(next);
     // Saved before the drop, so closing the tab cannot buy another try.
@@ -133,7 +123,7 @@ export function DigScreen({ dig, go }: { dig: Dig; go: Go }) {
     setPhase("dig");
     sound.submit();
     scene.dig(digPath(round.tier), round.tier, () => setPhase("landed"));
-  }, [rounds, dig, scene, catchUp, question]);
+  }, [rounds, dig, scene, catchUp]);
 
   // The clock. It follows the wall clock, so a hidden tab cannot stretch it.
   useEffect(() => {
@@ -169,12 +159,12 @@ export function DigScreen({ dig, go }: { dig: Dig; go: Go }) {
     // Only a new question restarts the clock.
   }, [phase, rounds.length]);
 
-  const accept = (hit: Hit, overruled = false) => {
+  const accept = (hit: Hit) => {
     const tier = TIERS[hit.tier]!;
     const above = TIERS[hit.tier + 1];
-    setLine(overruled ? "Fine. We'll take your word for it." : pick(tier.lines));
+    setLine(pick(tier.lines));
     setNear(hit.near && above ? `${hit.near === 1 ? "One answer" : "Two answers"} off ${above.name}` : "");
-    finish({ q: question.q, answer: hit.answer, tier: hit.tier, ...(overruled && { overruled }) });
+    finish({ q: question.q, answer: hit.answer, tier: hit.tier });
   };
 
   const submit = (event: FormEvent) => {
@@ -191,18 +181,11 @@ export function DigScreen({ dig, go }: { dig: Dig; go: Go }) {
     }
     setChoices([]);
     setNote(verdict.why);
-    setRefused(text.trim());
   };
 
   const skip = () => {
     setLine("Skipped. Tuck pretends not to notice.");
     finish({ q: question.q, answer: "", tier: -1 });
-  };
-
-  const overrule = () => {
-    sound.overrule();
-    update({ ...(!dig.day && { overruledOn: today() }), appeals: [...save.appeals, { q: question.q, text: refused }].slice(-60) });
-    accept({ answer: refused, tier: 1 }, true);
   };
 
   const next = useCallback(() => {
@@ -247,7 +230,6 @@ export function DigScreen({ dig, go }: { dig: Dig; go: Go }) {
     friend && `You met ${friend}`,
     near,
     rivalTier === -1 && `${dig.rival!.name} got nothing here`,
-    missed && `${missed} was a ${TIERS.at(-1)!.name}`,
   ].filter(Boolean).slice(0, 2);
 
   return (
@@ -297,12 +279,7 @@ export function DigScreen({ dig, go }: { dig: Dig; go: Go }) {
             <h2 id={asked}>{question.q}</h2>
           </section>
           <form className="dock" onSubmit={submit}>
-            <p className={`note ${note ? "shown" : ""}`} role="status">
-              {note}
-              {refused && !choices.length && (overruled
-                ? <small>Overrule used</small>
-                : <button type="button" onClick={overrule}>Overrule</button>)}
-            </p>
+            <p className={`note ${note ? "shown" : ""}`} role="status">{note}</p>
             {choices.length > 0 && <div className="choices">{choices.map((hit) => <Button key={hit.answer} onClick={() => accept(hit)}>{hit.answer}</Button>)}</div>}
             <div className="answer">
               {seconds > 0 && <b className="clock" role="timer">{Math.ceil(left / 1000)}</b>}

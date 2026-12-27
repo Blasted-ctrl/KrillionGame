@@ -24,12 +24,14 @@ function RoundRow({ dig, round, index }: { dig: Dig; round: Round; index: number
   return (
     <li>
       <button type="button" className="round" aria-expanded={open} onClick={() => { sound.key(); setOpen(!open); }}>
-        <span>{round.q}<b>{round.answer || "No answer"}{round.overruled ? " (overruled)" : ""}</b></span>
+        <span>{round.q}<b>{round.answer || "No answer"}</b></span>
         <TierMark tier={round.tier} />
       </button>
       {open && question && (
         <dl className="answers">
           {TIERS.map((tier, t) => {
+            // The deepest answers stay a secret, so they are still worth hunting for.
+            if (t === TIERS.length - 1) return <div key={tier.name}><dt style={{ color: tier.color }}>{tier.name}</dt><dd>{round.tier === t ? `${round.answer}. The rest are still buried` : "Still buried"}</dd></div>;
             const names = question.items.filter((_, i) => tierAt(question, i) === t).map((item) => item[0]);
             return names.length > 0 && <div key={tier.name}><dt style={{ color: tier.color }}>{tier.name}</dt><dd>{names.join(", ")}</dd></div>;
           })}
@@ -121,9 +123,6 @@ export function Results({ dig, rounds, xpBefore, go }: { dig: Dig; rounds: Round
       <section>
         <h2>Your answers</h2>
         <ol className="rounds">{rounds.map((round, i) => <RoundRow key={i} dig={dig} round={round} index={i} />)}</ol>
-        {save.appeals.length > 0 && (
-          <CopyButton text={() => `Answers that should count in ${NAME}:\n${save.appeals.map((x) => `${x.q}: ${x.text}`).join("\n")}`}>Copy answers that should count</CopyButton>
-        )}
       </section>
 
       {dated && !save.digs[today()] && <Button look="main" className="wide" onClick={() => go.daily()}>Today's dig is ready</Button>}

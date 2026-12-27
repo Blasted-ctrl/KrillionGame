@@ -1,6 +1,7 @@
 import type { Question } from "../data/lists";
 import { shuffle } from "../game/days";
 import { judge, tierAt, type Hit } from "../game/judge";
+import { TIERS } from "../theme";
 
 /** Big tables get fewer lamps, or a game drags on. */
 export const lampsFor = (players: number) => (players > 5 ? 2 : 3);
@@ -256,8 +257,8 @@ export class Fuse {
     const saved = player.hardHat;
     this.edit(from, { blasts: player.blasts + 1, ...(saved ? { hardHat: false } : { lamps: player.lamps - 1 }) });
     this.phase = "boom";
-    const left = this.question.items.map((names) => names[0]!).filter((name) => !this.used.some((x) => x.answer === name));
-    const couldHave = [0.05, 0.4, 0.95].map((at) => left[Math.floor(at * left.length)]).filter((name) => name !== undefined);
+    const left = this.question.items.filter((names, i) => tierAt(this.question, i) < TIERS.length - 1 && !this.used.some((x) => x.answer === names[0])).map((names) => names[0]!);
+    const couldHave = [0.05, 0.4, 0.8].map((at) => left[Math.floor(at * left.length)]).filter((name) => name !== undefined);
     this.emit({ kind: "boom", from, saved, couldHave: [...new Set(couldHave)] });
     this.later(() => {
       if (this.settled()) return this.finish();

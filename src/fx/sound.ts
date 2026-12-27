@@ -152,11 +152,6 @@ export const sound = {
     tone(294, { at: 0.55, for: 0.2, vol: 0.12 });
     tone(220, { at: 0.75, for: 0.5, vol: 0.12, to: 196 });
   },
-  overrule() {
-    tone(220, { for: 0.09, vol: 0.4, type: "square", to: 160 });
-    tone(220, { at: 0.17, for: 0.09, vol: 0.4, type: "square", to: 160 });
-    arpeggio([5, 8, 10], 0.07, { at: 0.32 });
-  },
   finish(good: boolean) {
     arpeggio(good ? [5, 5, 5, 8, 7, 8, 10] : [5, 7, 8, 10], good ? 0.13 : 0.12, { vol: 0.18, for: 0.32 });
     if (good) for (const step of [5, 8, 12]) tone(note(step), { at: 0.95, for: 1.2, vol: 0.13 });
