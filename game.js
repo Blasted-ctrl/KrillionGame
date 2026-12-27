@@ -84,51 +84,38 @@ const promptsFor = (night) => shuffle([...deal(PLACES, night, 2), ...deal(OTHERS
 const load = () => { try { return JSON.parse(localStorage.faintest) || {}; } catch { return {}; } };
 const save = (data) => { try { localStorage.faintest = JSON.stringify(data); } catch { /* private mode */ } };
 
-// ---- chart ----
+// ---- the sea ----
 
 let sky;
 
 function newSky(seed) {
   const rand = random(seed * 7919);
-  const inside = (r) => {
-    const a = rand() * Math.PI * 2, d = Math.sqrt(rand()) * r;
-    return [Math.cos(a) * d, Math.sin(a) * d];
-  };
   const spots = [];
   for (let gap = 46; spots.length < ROUNDS; gap -= 0.1) {
-    const p = inside(72);
+    const p = [rand() * 136 - 62, rand() * 104 - 72];
     if (spots.every((q) => Math.hypot(p[0] - q[0], p[1] - q[1]) > gap)) spots.push(p);
   }
-  spots.sort((a, b) => a[0] - b[0]);
-  const dust = Array.from({ length: 170 }, () => [...inside(94), 0.15 + rand() ** 4 * 0.75]);
-  return { spots, dust, tilt: rand() * 180 };
+  return spots.sort((a, b) => a[0] - b[0]);
 }
 
 const escape = (s) => s.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
 
-function drawChart() {
-  const { spots, dust, tilt } = sky;
-  const lines = Array.from({ length: 12 }, (_, i) => `<path class="grid" d="M0-24V-96" transform="rotate(${i * 30})"/>`).join("");
-  const charted = game.results.map((r, i) => ({ ...r, at: spots[i] })).filter((r) => r.mag);
-  const star = ({ at: [x, y], name, mag }, held) => {
-    const size = 5.2 - mag * 0.7;
-    const tx = Math.max(-62, Math.min(62, x));
-    return `<circle class="star ${held ? "held" : ""}" cx="${x}" cy="${y}" r="${size}"/>
-      ${mag >= 5 ? `<circle class="ring" cx="${x}" cy="${y}" r="4"/>` : ""}
-      <text x="${tx}" y="${y + 10.5}" text-anchor="middle">${escape(name)}</text>`;
+function drawChart(mood = "") {
+  const caught = game.results.map((r, i) => ({ ...r, at: sky[i] })).filter((r) => r.mag);
+  const next = game.playing ? sky[game.round] : null;
+  const light = ({ at: [x, y], name, mag }) => {
+    const size = 5.4 - mag * 0.7;
+    return `<circle class="glow" cx="${x}" cy="${y}" r="${size * 2.2}"/><circle class="light" cx="${x}" cy="${y}" r="${size}"/>
+      ${mag >= 5 ? `<path class="rare" d="M${x} ${y - 6}v3m0 6v3m-6-6h3m6 0h3"/>` : ""}
+      <text x="${Math.max(-62, Math.min(62, x))}" y="${y - 9}" text-anchor="middle">${escape(name)}</text>`;
   };
-  const next = game.round < ROUNDS && !game.over && game.playing ? spots[game.round] : null;
-  $("chart").innerHTML = `
-    <clipPath id="disc"><circle r="96"/></clipPath>
-    <g clip-path="url(#disc)"><path class="band" d="M-110 24Q-30-26 110 6" transform="rotate(${tilt})"/></g>
-    <circle class="grid" r="24"/><circle class="grid" r="48"/><circle class="grid" r="72"/>${lines}
-    ${dust.map(([x, y, r]) => `<circle class="dust" cx="${x}" cy="${y}" r="${r}"/>`).join("")}
-    <circle class="rim" r="96"/>
-    <circle class="time" id="time" r="99" pathLength="1" stroke-dasharray="0 1" transform="rotate(-90)"/>
-    ${charted.length > 1 ? `<polyline class="link" points="${charted.map((r) => r.at.join()).join(" ")}"/>` : ""}
-    ${next && !game.held ? `<path class="spot" d="M${next[0] - 4} ${next[1]}h8m-4-4v8"/>` : ""}
-    ${charted.map((r) => star(r)).join("")}
-    ${next && game.held ? star({ ...game.held, at: next }, true) : ""}`;
+  $("lights").innerHTML = `
+    ${caught.length > 1 ? `<polyline class="link" points="${caught.map((r) => r.at.join()).join(" ")}"/>` : ""}
+    ${caught.map(light).join("")}${next && game.held ? light({ ...game.held, at: next }) : ""}`;
+  // Glim is drawn with the tip of the lure at 0,0, so it lands on the light.
+  const [x, y] = next || (!game.over && sky[game.round - 1]) || [18, 54];
+  $("glim").style.transform = `translate(${x}px, ${y}px)`;
+  $("glim").setAttribute("class", mood);
 }
 
 // ---- play ----
@@ -162,10 +149,10 @@ function home() {
   drawChart();
   show(`
     <h1>Faintest</h1>
-    <p>Six questions with lots of right answers. Obvious answers are bright stars, worth little. The rare ones are faint, worth up to 6.</p>
-    <p>Once you find a star you can chart it, or look deeper for a fainter one. Get that wrong and you lose the star you had.</p>
+    <p>Glim hunts the faintest lights in the sea. Help out: six questions, lots of right answers, and the rarer yours is, the more it scores, up to 6.</p>
+    <p>Once you have a light you can keep it, or go for a fainter one. Get that wrong and the first one swims off.</p>
     <p class="soft">${SECONDS} seconds each. Typos are forgiven.</p>
-    <div class="row"><button id="go">Start tonight's sky</button><button id="extra" class="plain">Practice</button></div>`,
+    <div class="row"><button id="go">Start tonight's hunt</button><button id="extra" class="plain">Practice</button></div>`,
   { go: ask, extra: practice });
 }
 
@@ -178,7 +165,8 @@ function ask() {
   Object.assign(game, { playing: true, held: null, lost: new Set(), rejected: "", ends: Date.now() + SECONDS * 1000 });
   drawChart();
   show(`
-    <p class="top"><span>${game.daily ? `Night ${game.night}` : "Practice"}, star ${game.round + 1} of ${ROUNDS}</span><span id="clock">${SECONDS}</span></p>
+    <p class="top"><span>${game.daily ? `Night ${game.night}` : "Practice"}, light ${game.round + 1} of ${ROUNDS}</span><span id="clock">${SECONDS}</span></p>
+    <div class="bar"><i id="time"></i></div>
     <h2 id="q">${game.prompts[game.round].q}</h2>
     <form id="form"><input id="answer" aria-labelledby="q" placeholder="Type an answer" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go"></form>
     <p class="note" id="note"></p>
@@ -195,13 +183,14 @@ function tick() {
   const left = Math.max(0, game.ends - Date.now()) / 1000;
   $("clock").textContent = Math.ceil(left);
   $("clock").className = left <= 5 ? "low" : "";
-  $("time").setAttribute("stroke-dasharray", `${left / SECONDS} 1`);
+  $("time").style.transform = `scaleX(${left / SECONDS})`;
+  $("bulb").style.opacity = 0.25 + (0.75 * left) / SECONDS;
   if (!left) settle();
 }
 
 function choices() {
   $("choices").innerHTML = `
-    ${game.held ? `<button id="keep">Chart it</button>` : `<button id="skip" class="plain">Skip</button>`}
+    ${game.held ? `<button id="keep">Keep it</button>` : `<button id="skip" class="plain">Skip</button>`}
     ${game.rejected && game.overrules ? `<button id="overrule" class="plain">Overrule: it counts</button>` : ""}`;
   if ($("keep")) $("keep").onclick = settle;
   if ($("skip")) $("skip").onclick = settle;
@@ -220,7 +209,7 @@ function answer(text) {
 
   if (hit && (!held || hit.mag > held.mag)) {
     game.held = hit;
-    say(`${hit.name} is magnitude ${hit.mag.toFixed(1)}. ${hit.mag === 6 ? "Nothing is fainter." : "Chart it, or type something fainter."}`);
+    say(`${hit.name} is worth ${hit.mag.toFixed(1)}. ${hit.mag === 6 ? "Nothing is rarer." : "Keep it, or type something rarer."}`);
   } else {
     if (held) {
       if (held.i >= 0) game.lost.add(held.i);
@@ -228,16 +217,16 @@ function answer(text) {
     }
     if (!hit) game.rejected = text.slice(0, 40);
     game.dropped = held;
-    const why = hit ? `${hit.name} is only ${hit.mag.toFixed(1)}.` : `"${text.slice(0, 40)}" isn't on the chart.`;
+    const why = hit ? `${hit.name} is only ${hit.mag.toFixed(1)}.` : `"${text.slice(0, 40)}" isn't on Glim's list.`;
     say(held ? `${why} You lost ${held.name}.` : why);
   }
-  drawChart();
+  drawChart(game.held ? "happy" : "sad");
   tick();
   choices();
   $("answer").focus();
 }
 
-// One a night: the player outranks the list. It also restores a star lost to the bad call.
+// One a night: the player outranks the list. It also restores a light lost to the bad call.
 function overrule() {
   const mine = { name: game.rejected, i: -1, mag: OVERRULED, overruled: true };
   game.overrules--;
@@ -245,7 +234,7 @@ function overrule() {
   if (game.held.i >= 0) game.lost.delete(game.held.i);
   game.rejected = "";
   say(game.held === mine ? `Fine, ${mine.name} counts as ${OVERRULED.toFixed(1)}.` : `Fine. You get ${game.held.name} back.`);
-  drawChart();
+  drawChart("happy");
   tick();
   choices();
   $("answer").focus();
@@ -259,17 +248,17 @@ function settle() {
   game.round++;
   game.held = game.dropped = null;
   game.playing = false;
-  drawChart();
+  drawChart(mag ? "happy" : "sad");
   const faint = prompt.items.slice(-4).map((names) => names[0]).filter((n) => n !== name).slice(-3);
   const last = game.round === ROUNDS;
   show(`
     <p class="top"><span>${prompt.q}</span></p>
     <p class="big">${mag ? mag.toFixed(1) : "0"}</p>
-    <h2>${mag ? escape(name) : "No star charted"}</h2>
-    <p>The brightest was ${prompt.items[0][0]}. Among the faintest: ${faint.join(", ")}.</p>
-    <div class="row"><button id="next">${last ? "See your constellation" : "Next star"}</button></div>`,
+    <h2>${mag ? escape(name) : "Nothing caught"}</h2>
+    <p>The most obvious was ${prompt.items[0][0]}. Among the rarest: ${faint.join(", ")}.</p>
+    <div class="row"><button id="next">${last ? "See your catch" : "Next light"}</button></div>`,
   { next: last ? () => finish(true) : ask });
-  $("live").textContent = mag ? `${name}, magnitude ${mag.toFixed(1)}` : "No star charted";
+  $("live").textContent = mag ? `${name}, worth ${mag.toFixed(1)}` : "Nothing caught";
   $("next").focus();
 }
 
@@ -285,15 +274,15 @@ function finish(fresh) {
     saved.last = { night: game.night, results: game.results, title: "" };
     save(saved);
   }
-  drawChart();
+  drawChart("happy");
   show(`
     <p class="top"><span>${game.daily ? `Night ${game.night}` : "Practice"}</span></p>
     <p class="big">${total()} <small>out of 36</small></p>
     ${game.daily ? `<p class="soft">Best ${saved.best?.toFixed(1) ?? total()}. Streak ${saved.streak ?? 1}.</p>` : ""}
-    <label class="hidden" for="title">Name your constellation</label>
-    <input id="title" maxlength="30" placeholder="Name your constellation" autocomplete="off">
-    <table>${game.results.map((r) => `<tr><td>${escape(r.name) || "No star"}<span>${r.q}</span></td><td>${r.mag ? r.mag.toFixed(1) : "0"}${r.overruled ? "*" : ""}</td></tr>`).join("")}</table>
-    ${game.results.some((r) => r.overruled) ? `<p class="soft">* You overruled the chart.</p>` : ""}
+    <label class="hidden" for="title">Name your catch</label>
+    <input id="title" maxlength="30" placeholder="Name your catch" autocomplete="off">
+    <table>${game.results.map((r) => `<tr><td>${escape(r.name) || "Nothing"}<span>${r.q}</span></td><td>${r.mag ? r.mag.toFixed(1) : "0"}${r.overruled ? "*" : ""}</td></tr>`).join("")}</table>
+    ${game.results.some((r) => r.overruled) ? `<p class="soft">* You overruled Glim.</p>` : ""}
     <div class="row"><button id="share">Copy result</button><button id="extra" class="plain">Practice</button></div>`,
   { share, extra: practice });
   $("title").value = game.title || "";
