@@ -8,6 +8,7 @@ import { levelOf, liveStreak, scoreOf, unlockedHats, update, useSave, type Round
 import { LAMPS, NAME, rankFor, TIERS } from "../theme";
 import type { Go } from "./App";
 import { Button, CopyButton, Counter, LevelBar, TierMark, Tuck, useHeading, useLink } from "./bits";
+import { Curve } from "./Curve";
 import { useStage } from "./Stage";
 
 const untilMidnight = () => {
@@ -54,8 +55,7 @@ export function Results({ dig, rounds, xpBefore, go }: { dig: Dig; rounds: Round
   const risen = level > levelOf(xpBefore);
   const lamp = risen && LAMPS.findLast((x) => x.level <= level && x.level > levelOf(xpBefore));
   const fresh = unlockedHats(save).filter((hat) => !save.hatsSeen.includes(hat.id));
-  const rivalPoints = rounds.map((round) => TIERS[dig.rival?.tiers[round.q] ?? -1]?.points ?? 0);
-  const rivalScore = rivalPoints.reduce((sum, points) => sum + points, 0);
+  const rivalScore = rounds.reduce((sum, round) => sum + (TIERS[dig.rival?.tiers[round.q] ?? -1]?.points ?? 0), 0);
   const dated = dig.kind === "daily" || dig.kind === "archive";
 
   useEffect(() => {
@@ -84,14 +84,7 @@ export function Results({ dig, rounds, xpBefore, go }: { dig: Dig; rounds: Round
         <p>{line}</p>
       </header>
 
-      <figure className="log" aria-label={`How deep each answer went: ${words}`}>
-        {rounds.map((round, i) => (
-          <div key={i} style={{ animationDelay: `${i * 90}ms` }}>
-            <i style={{ height: `${Math.max(4, TIERS[round.tier]?.points ?? 0)}%`, background: TIERS[round.tier]?.color ?? "#6b4a3c" }} />
-            {dig.rival && <u style={{ top: `${rivalPoints[i] || 2}%` }} />}
-          </div>
-        ))}
-      </figure>
+      <Curve score={score} top={rounds.length * 100} hat={save.hat} rival={dig.rival && { name: dig.rival.name, score: rivalScore }} />
       {dig.rival && (
         <p className="versus">{score === rivalScore ? `You and ${dig.rival.name} drew on ${score}` : score > rivalScore ? `You beat ${dig.rival.name} by ${score - rivalScore}` : `${dig.rival.name} wins by ${rivalScore - score}`}</p>
       )}

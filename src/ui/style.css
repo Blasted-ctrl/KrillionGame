@@ -180,11 +180,20 @@ details p { padding-bottom: 12px; }
 .score h1 { font-size: clamp(56px, 14vw, 104px); line-height: 1; color: var(--lamp); font-variant-numeric: tabular-nums; }
 .score h1 small { display: inline; font: 400 29px/1 var(--pixel); color: var(--soft); margin-left: 12px; }
 .score h2 { font-size: 30px; margin: 4px 0; }
-.log { height: 232px; display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); gap: 8px; padding: 0 4px 12px; border-top: 6px solid #7fb04a; background: #4a2c20; border-radius: 0 0 8px 8px; }
-.log div { position: relative; height: 100%; transform-origin: top; animation: sink 0.5s var(--ease) both; }
-.log i { display: block; border-radius: 0 0 6px 6px; }
-.log u { margin-top: -4px; position: absolute; left: -2px; right: -2px; border-top: 4px solid var(--ink); }
-@keyframes sink { from { transform: scaleY(0); } }
+.curve { padding: 16px 16px 8px; background: var(--panel); border-radius: 8px; }
+.curve figcaption { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 4px 12px; text-align: center; font: 400 29px/1.2 var(--pixel); }
+.curve small { font: 400 16px/1.2 "Atkinson Hyperlegible", system-ui, sans-serif; color: var(--soft); }
+.curve p { display: flex; justify-content: space-between; padding-top: 6px; color: var(--soft); font-variant-numeric: tabular-nums; }
+.hill { position: relative; height: 170px; margin-top: 64px; border-bottom: 4px solid var(--soft); }
+.hill svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: #6b4a3c; }
+.beaten { position: absolute; inset: 0; clip-path: inset(0 calc(100% - var(--cut)) 0 0); animation: uncover 0.9s var(--ease) both; }
+.beaten svg { fill: var(--lamp); }
+.you { position: absolute; left: var(--at); bottom: var(--up); translate: -50% 0; animation: land 0.35s 0.8s ease-in both; }
+.hill u { position: absolute; top: -56px; bottom: 0; border-left: 3px dashed var(--ink); text-decoration: none; }
+.hill u span { position: absolute; top: -4px; left: 6px; white-space: nowrap; font-size: 16px; }
+.hill u .back { left: auto; right: 9px; }
+@keyframes uncover { from { clip-path: inset(0 100% 0 0); } }
+@keyframes land { from { transform: translateY(-60px); opacity: 0; } }
 .versus { text-align: center; font: 400 31px/1.2 var(--pixel); }
 .level p { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; font-variant-numeric: tabular-nums; }
 .level .bar { margin: 6px 0; }
