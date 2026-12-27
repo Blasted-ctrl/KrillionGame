@@ -254,7 +254,7 @@ const pack: Question[] = [
     Columbus, Richmond, Albany, Santa Fe, Juneau, Oklahoma City, Baton Rouge, Little Rock, Providence, Raleigh,
     Tallahassee, Saint Paul, Annapolis, Boise, Springfield, Madison, Salem, Olympia, Charleston, Hartford,
     Trenton, Harrisburg, Lansing, Des Moines, Jackson, Montgomery, Lincoln, Topeka, Concord, Columbia, Augusta,
-    Helena, Cheyenne, Carson City, Bismarck, Montpelier, Frankfort, Dover, Jefferson City, Pierre`),
+    Helena, Cheyenne, Carson City, Bismarck, Montpelier, Frankfort, Dover, Jefferson City/Jeff City, Pierre`),
   list("A US national park", `
     Yellowstone, Grand Canyon, Yosemite, Zion, Everglades, Glacier, Joshua Tree, Death Valley, Rocky Mountain,
     Great Smoky Mountains/Smoky Mountains, Arches, Sequoia, Acadia, Grand Teton, Bryce Canyon, Redwood, Olympic,

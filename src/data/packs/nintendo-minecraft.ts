@@ -55,11 +55,11 @@ const pack: Question[] = [
   list("A potion or status effect in Minecraft", `
     Speed/Swiftness/Potion of Swiftness/Speed Boost, Invisibility/Invis/Potion of Invisibility, Strength/Potion of Strength, Healing/Instant Health/Health/Potion of Healing/Heal,
     Poison/Potion of Poison, Regeneration/Regen/Potion of Regeneration, Night Vision/Potion of Night Vision, Fire Resistance/Fire Res/Potion of Fire Resistance,
-    Jump Boost/Leaping/Jump/Potion of Leaping, Water Breathing/Potion of Water Breathing/Underwater Breathing, Slowness/Slow/Potion of Slowness,
-    Harming/Instant Damage/Damage/Potion of Harming, Weakness/Potion of Weakness, Slow Falling/Potion of Slow Falling, Haste, Absorption, Wither/Decay/Potion of Decay, Hunger, Nausea,
-    Blindness, Resistance, Levitation, Mining Fatigue, Saturation, Bad Omen, Darkness, Turtle Master/Potion of the Turtle Master, Glowing, Awkward Potion/Awkward, Hero of the Village,
+    Jump Boost/Leaping/Jump/Potion of Leaping/Jumping, Water Breathing/Potion of Water Breathing/Underwater Breathing, Splash Potion, Slowness/Slow/Potion of Slowness,
+    Harming/Instant Damage/Damage/Potion of Harming/Harm, Weakness/Potion of Weakness, Slow Falling/Potion of Slow Falling, Haste, Absorption, Wither/Decay/Potion of Decay, Hunger, Nausea,
+    Lingering Potion, Blindness, Resistance, Levitation, Mining Fatigue, Saturation, Bad Omen, Darkness, Turtle Master/Potion of the Turtle Master, Glowing, Awkward Potion/Awkward, Hero of the Village,
     Water Bottle/Water, Luck/Potion of Luck, Conduit Power/Conduit, Dolphin's Grace, Health Boost, Mundane Potion/Mundane, Thick Potion/Thick, Oozing/Potion of Oozing,
-    Infested/Infestation/Potion of Infestation, Wind Charged/Wind Charging/Potion of Wind Charging, Weaving/Potion of Weaving, Trial Omen, Raid Omen, Bad Luck/Unluck, Breath of the Nautilus,
+    Infested/Infestation/Potion of Infestation, Wind Charged/Wind Charging/Potion of Wind Charging, Weaving/Potion of Weaving, Trial Omen, Uncraftable Potion, Raid Omen, Bad Luck/Unluck, Breath of the Nautilus,
     Fatal Poison`, `Dragon's Breath, Potion of Flight`, "Minecraft"),
   list("A structure you can find in a Minecraft world", `
     Village, Stronghold, Nether Fortress/Fortress, Desert Temple/Desert Pyramid/Pyramid/Sand Temple, Mineshaft/Abandoned Mineshaft, Woodland Mansion/Mansion, End City,
@@ -286,8 +286,8 @@ const pack: Question[] = [
     Super Mario Fushigi no Korokoro Party, Mario Undokai, Super Mario Bros. & Friends: When I Grow Up`, `Super Princess Peach, Luigi's Mansion, New Super Luigi U`, "Mario"),
   list("A racer you can play as in any Mario Kart game", `
     Mario, Luigi, Princess Peach/Peach, Yoshi, Bowser/King Koopa, Toad, Donkey Kong/DK, Wario, Waluigi, Princess Daisy/Daisy, Rosalina/Rosalina and Luma, Toadette, Bowser Jr./Bowser Junior,
-    Baby Mario, Koopa Troopa/Koopa, King Boo/Boo, Diddy Kong, Dry Bones, Shy Guy, Baby Luigi, Birdo, Funky Kong, Link, Lakitu, Baby Peach, Metal Mario, Dry Bowser, Mii, Cow/Moo Moo,
-    Baby Daisy, Baby Rosalina, Inkling/Inkling Boy/Inkling Girl, Isabelle, Villager, Goomba, Pink Gold Peach, Petey Piranha/Petey, Pauline, Wiggler, Hammer Bro, King Bob-omb,
+    Baby Mario, Koopa Troopa/Koopa, King Boo/Boo, Diddy Kong, Dry Bones, Shy Guy, Baby Luigi, Birdo, Funky Kong/Funky, Link, Lakitu, Baby Peach, Metal Mario, Dry Bowser, Mii, Cow/Moo Moo/Moo Moo Cow,
+    Baby Daisy, Baby Rosalina, Inkling/Inkling Boy/Inkling Girl/Squid kid, Isabelle, Villager/Animal Crossing villager, Goomba, Pink Gold Peach, Petey Piranha/Petey, Pauline, Wiggler, Hammer Bro, King Bob-omb,
     Honey Queen/Queen Bee, R.O.B./Robot, Koopa Paratroopa/Paratroopa, Tanooki Mario, Cat Peach, Ludwig von Koopa/Ludwig, Lemmy Koopa/Lemmy, Larry Koopa/Larry, Wendy O. Koopa/Wendy,
     Iggy Koopa/Iggy, Roy Koopa/Roy, Morton Koopa Jr./Morton, Kamek/Magikoopa, Nabbit, Monty Mole, Piranha Plant, Penguin, Dolphin, Peachette, Gold Mario/Gold Metal Mario, Chargin' Chuck,
     Donkey Kong Jr./DK Jr, Pac-Man, Captain Toad, Dixie Kong, Cheep Cheep, Spike, Snowman, Sidestepper/Crab, Pokey, Fish Bone, Swoop, Rocky Wrench, Peepa, Cataquack, Stingby, Conkdor,
@@ -299,7 +299,7 @@ const pack: Question[] = [
     Fire, Sword, Ice, Stone/Rock, Bomb, Sleep, Beam, Hammer, Cutter/Boomerang, Tornado, Needle/Spikes, Spark/Electric/Lightning, Ninja, Parasol/Umbrella, Fighter/Fighting, UFO, Wheel,
     Wing/Bird, Mike/Microphone/Mic, Water, Whip, Cook/Chef, Ranger/Gun, Leaf, Burning, Drill, Freeze, Mirror, Archer/Bow, Plasma, Spear, Jet, Crash, Laser, Suplex, Yo-Yo,
     High Jump/Hi-Jump/Jump, Paint, Bell, Beetle, Doctor, Artist, Magic/Magician, Ghost, Poison, ESP/Psychic, Circus, Bubble, Throw, Metal, Spider, Light, Staff, Cleaning/Cleaner/Broom,
-    Animal, Ball, Copy, Missile, Smash Bros./Smash, Wrestler, Festival, Sand, Mecha, Mini, Backdrop, Balloon, Cupid/Angel, Flash, Steel Ball, Jelly`, `Rainbow Sword, Snow Bowl`, "Kirby"),
+    Animal, Ball, Copy, Missile, Smash Bros./Smash, Wrestler, Festival, Sand, Mecha, Snow Bowl, Mini, Backdrop, Balloon, Cupid/Angel, Flash, Steel Ball, Jelly`, `Rainbow Sword`, "Kirby"),
   list("A character, enemy or boss from the Kirby games", `
     Kirby, King Dedede/Dedede, Meta Knight, Waddle Dee, Bandana Waddle Dee/Bandana Dee/Bandanna Dee, Waddle Doo, Whispy Woods/Whispy, Kracko, Marx, Magolor, Galacta Knight, Gooey,
     Rick/Rick the Hamster, Kine, Coo, Nightmare, Dark Matter, Susie, Adeleine/Ado, Ribbon, Gordo, Bronto Burt, Scarfy, Elfilin, Taranza, Prince Fluff, Daroach, Dark Meta Knight,

@@ -219,9 +219,9 @@ const pack: Question[] = [
   `, `Stewie, Patrick, Riven, Penny, Kenji, Terry, Domina, Ronin`, "Fortnite"),
 
   list("A real celebrity, streamer or athlete with a Fortnite skin", `
-    Travis Scott, Ninja/Tyler Blevins, Marshmello, LeBron James/LeBron, Ariana Grande, Eminem/Slim Shady/Marshall Never More/Rap Boy, Snoop Dogg/Snoop, MrBeast/Jimmy Donaldson, Neymar/Neymar Jr, Messi/Lionel Messi, The Weeknd/Abel Tesfaye, Lachlan, LazarBeam, Ali-A, Clix,
+    Travis Scott, Ninja/Tyler Blevins, Marshmello, LeBron James/LeBron, Ariana Grande, Eminem/Slim Shady/Marshall Never More/Rap Boy, Dwayne Johnson/The Rock/The Foundation, Snoop Dogg/Snoop, MrBeast/Jimmy Donaldson, Neymar/Neymar Jr, Messi/Lionel Messi, The Weeknd/Abel Tesfaye, Lachlan, LazarBeam, Ali-A, Clix,
     Bugha/Kyle Giersdorf, Loserfruit, John Cena, IShowSpeed/Speed/ISuperSpeed, Kai Cenat, Billie Eilish, Lady Gaga/Gaga, Bruno Mars, Juice WRLD, Drake/Drizzy/The Boy, Ice Spice, Sabrina Carpenter, SypherPK/Sypher, Nick Eh 30, Tfue/Seafue, Chica, CouRage/CourageJD, TheGrefg/Grefg,
-    Major Lazer, Harry Kane/Kane, Marco Reus, Patrick Mahomes/Mahomes, Shaq/Shaquille O'Neal, Mongraal, Typical Gamer, MrSavage, J Balvin, Naomi Osaka, Chloe Kim, Anderson .Paak, Khaby Lame, Metallica/James Hetfield/Hetfield, Kim Kardashian, Karol G, The Kid LAROI,
+    Major Lazer, Harry Kane/Kane, Marco Reus, Patrick Mahomes/Mahomes, Shaq/Shaquille O'Neal, Mongraal, Typical Gamer, Son Heung-min, MrSavage, J Balvin, Naomi Osaka, Chloe Kim, Anderson .Paak, Khaby Lame, Metallica/James Hetfield/Hetfield, Kim Kardashian, Karol G, The Kid LAROI,
     Playboi Carti/Carti, Tyler The Creator/Tyler, Olivia Rodrigo, Doja Cat, Lil Wayne/Weezy, Post Malone, Lil Uzi Vert, Mariah Carey, David Beckham/Beckham, Giannis Antetokounmpo/Giannis, Lewis Hamilton, Shohei Ohtani/Ohtani, Shakira, Chappell Roan, Lisa/LISA of BLACKPINK,
     Vini Jr/Vinicius Junior/Vinicius, A$AP Rocky/ASAP Rocky/Shirthead Flacko, deadmau5, Becky Lynch, Bianca Belair, Undertaker, Cody Rhodes, Stone Cold Steve Austin/Steve Austin/Stone Cold, Liv Morgan, Kirk Hammett, Lars Ulrich, Robert Trujillo, Rubius, Laufey, Addison Rae,
     Madison Beer, Yeat, Lil Tecca, EsDeeKid, Ironmouse, Hoshimachi Suisei/Suisei, Usada Pekora/Pekora, Shirakami Fubuki/Fubuki, KizunaAI, Inoxtag, Flakes Power, Reddysh, Sommerset, Twizz, GM08, TB3
@@ -686,12 +686,12 @@ const pack: Question[] = [
   `, ``, "Team Fortress 2"),
 
   list("A task or room in Among Us", `
-    Electrical, Fix Wiring/Wires/Wiring/Fix Wires, Swipe Card/Card Swipe/Admin Swipe, MedBay/Medical Bay, Cafeteria, Reactor, Admin, Submit Scan/Medbay Scan/Scan, Empty Garbage/Trash/Garbage, Clear Asteroids/Asteroids/Shoot Asteroids, Security/Cameras/Cams/Security Cameras,
-    Navigation/Nav, Weapons, Storage, O2/Oxygen, Shields, Communications/Comms, Start Reactor/Simon Says, Upload Data/Download Data/Upload/Download, Unlock Manifolds/Manifolds, Fuel Engines/Gas/Fuel, Prime Shields, Clean O2 Filter/Leaves/Clean Leaves, Upper Engine, Lower Engine,
-    Inspect Sample, Chart Course, Divert Power, Accept Diverted Power, Calibrate Distributor, Align Engine Output, Stabilize Steering, Empty Chute, Clean Vent, Hallway, Dropship, Specimen Room/Specimen, Office, Laboratory/Lab, Greenhouse, Locker Room, Launchpad, Balcony,
+    Electrical/Electric, Fix Wiring/Wires/Wiring/Fix Wires, Swipe Card/Card Swipe/Admin Swipe/Swiping Card/Swipe, MedBay/Medical Bay, Cafeteria, Reactor, Admin, Submit Scan/Medbay Scan/Scan/Medical Scan, Empty Garbage/Trash/Garbage/Empty Rubbish, Clear Asteroids/Asteroids/Shoot Asteroids, Security/Cameras/Cams/Security Cameras,
+    Navigation/Nav, Weapons, Storage, O2/Oxygen, Shields, Communications/Comms, Start Reactor/Simon Says, Upload Data/Download Data/Upload/Download, Unlock Manifolds/Manifolds, Fuel Engines/Gas/Fuel/Refuel/Refuel Engines, Prime Shields, Clean O2 Filter/Leaves/Clean Leaves/Clean Filter, Upper Engine, Lower Engine,
+    Inspect Sample, Fix Lights/Lights, Chart Course/Chart, Divert Power, Accept Diverted Power, Calibrate Distributor, Align Engine Output/Align Engine, Stabilize Steering, Empty Chute, Clean Vent, Hallway, Dropship, Specimen Room/Specimen, Office, Laboratory/Lab, Greenhouse, Locker Room, Launchpad, Balcony,
     Decontamination/Decon, Boiler Room, Kitchen, Cockpit, Vault, Brig, Engine Room, Meeting Room, Gap Room, Showers, Lounge, Records, Cargo Bay, Armory, Main Hall, Viewing Deck, Hall of Portraits, Ventilation, Medical, Outside, Water Plants, Buy Beverage, Assemble Artifact,
     Sort Samples, Process Data, Run Diagnostics, Measure Weather, Enter ID Code, Unlock Safe, Make Burger, Clean Toilet, Develop Photos, Dress Mannequin, Fix Shower, Pick Up Towels, Polish Ruby, Put Away Pistols, Put Away Rifles, Reset Breakers, Rewind Tapes, Sort Records, Start Fans,
-    Decontaminate, Align Telescope, Fill Canisters, Insert Keys, Monitor Tree, Open Waterways, Reboot Wifi, Record Temperature, Repair Drill, Replace Water Jug, Scan Boarding Pass, Store Artifacts, Fix Weather Node, Beach, Jungle, The Dorm, Lookout, Mining Pit, Splash Zone,
+    Decontaminate, Align Telescope/Telescope, Fill Canisters, Insert Keys, Monitor Tree, Open Waterways, Reboot Wifi, Record Temperature, Repair Drill, Replace Water Jug, Scan Boarding Pass, Store Artifacts, Fix Weather Node/Weather Node, Beach, Jungle, The Dorm, Lookout, Mining Pit, Splash Zone,
     The Cliffs, Dock, Roast Marshmallow, Build Sandcastle, Catch Fish, Cook Fish, Collect Samples, Collect Shells, Collect Vegetables/Prep Vegetables, Crank Generator, Extract Fuel, Find Signal, Fix Antenna, Help Critter, Hoist Supplies, Lift Weights, Mine Ores, Monitor Mushroom,
     Play Video Game, Polish Gem, Replace Parts, Throw Frisbee
   `, ``, "Among Us"),

@@ -189,7 +189,7 @@ const pack: Question[] = [
   list("A Pokemon based on a cat, dog, wolf or fox", `
     Meowth/Nyarth/Nyasu, Eevee/Eievui, Vulpix/Rokon, Growlithe, Arcanine/Windie, Ninetales/Kyukon, Lucario, Persian, Umbreon/Blacky, Litten, Luxray, Shinx, Sprigatito, Houndoom, Skitty, Delcatty,
     Fennekin, Espeon/Eifie, Glameow, Lycanroc/Lugarugan, Yamper, Incineroar/Gaogaen, Houndour, Suicune, Entei, Raikou, Lillipup, Mightyena, Sylveon/Nymphia, Vaporeon/Showers, Jolteon/Thunders,
-    Flareon/Booster, Leafeon/Leafia, Glaceon, Absol, Zoroark, Zacian, Zamazenta, Riolu, Zorua, Solgaleo, Meowscarada, Smeargle, Snubbull, Poochyena, Manectric, Electrike, Zangoose, Weavile,
+    Flareon/Booster, Leafeon/Leafia, Glaceon, Pombon, Absol, Zoroark, Zacian, Zamazenta, Riolu, Zorua, Solgaleo, Meowscarada, Smeargle, Snubbull, Poochyena, Manectric, Electrike, Zangoose, Weavile,
     Sneasel, Purugly, Luxio, Stoutland, Herdier, Purrloin, Liepard, Delphox, Braixen, Pyroar, Litleo, Furfrou, Espurr, Meowstic, Torracat, Rockruff, Zeraora, Boltund, Nickit, Thievul, Perrserker,
     Floragato, Fidough, Dachsbun, Mabosstiff, Maschiff, Houndstone, Greavard, Chien-Pao, Okidogi, Granbull
   `, `Electrode, Thundurus`, "Animals"),

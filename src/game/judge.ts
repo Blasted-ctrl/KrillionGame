@@ -139,6 +139,8 @@ export function judge(question: Question, text: string): Verdict {
     key, key.replace(/s$/, ""), key.replace(/es$/, ""), key.replace(/ies$/, "y"), `${key}s`, key.replace(/y$/, "ies"), bare.key,
     // Parmesan cheese is still Parmesan when the prompt only says food.
     norm(text.replace(/\s(cheese|film|fruit|movie|tree)s?\s*$/i, "")),
+    // Mount Katmai is Katmai, quack quack is a quack, and a year on the end only says which one.
+    norm(text.replace(/^\s*(mount|mt\.?|dame|sir)\s+/i, "")), norm(text.replace(/^\s*(\S{3,})(\s+\1)+\s*$/i, "$1")), norm(text.replace(/(\S)\s+\(?(19\d\d|20[0-2]\d)\)?\s*$/, "$1")),
   ];
   for (const [i, form] of forms.entries()) {
     const index = form ? names.findIndex((list) => list.some((name) => name.full.key === form)) : -1;
@@ -157,6 +159,8 @@ export function judge(question: Question, text: string): Verdict {
     where(bare.key, (name) => name.bare.key === bare.key),
     where(alone, (_, __, b) => b === first),
     where(alone && question.q.includes("character"), (_, a, b) => !!b && a === first),
+    // Erik Karlfeldt is Erik Axel Karlfeldt.
+    where(people && last && !more, ({ full: { words } }) => words.length > 2 && words[0] === first && words.at(-1) === last),
     where(last && !more, (_, a, b) => !!b && (a[0] === first || (people && /^(dr|mrs?|ms|miss|sir|lord|lady|prof|professor|doctor|captain)$/.test(first!))) && sound(b) === sound(last!)),
   ]) {
     if (found.length === 1) return { kind: "hit", hit: hit(found[0]!) };

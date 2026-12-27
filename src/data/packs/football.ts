@@ -431,7 +431,7 @@ const pack: Question[] = [
     Hannover 96/Hannover/Hanover, 1860 Munich/TSV 1860/1860 München, Fortuna Düsseldorf/Düsseldorf, Eintracht Braunschweig/Braunschweig, Holstein Kiel/Kiel,
     Karlsruher SC/Karlsruhe/Phönix Karlsruhe, Greuther Fürth/Fürth/SpVgg Fürth, Rot-Weiss Essen/Essen, Sochaux, Le Havre, Rouen/FC Rouen, Sète,
     Racing Club de Paris/RC Paris/Racing Paris/Racing Club de France/Matra Racing, Pro Vercelli, Casale, Novese, Rapid Vienna/Rapid Wien, Lokomotive Leipzig/VfB Leipzig, Dresdner SC,
-    VfR Mannheim/Mannheim, Viktoria Berlin/BFC Viktoria 1889, Karlsruher FV, Freiburger FC, Blau-Weiß 90 Berlin/Union 92 Berlin/Blau-Weiss 90 Berlin, Roubaix-Tourcoing/CO Roubaix-Tourcoing,
+    VfR Mannheim/Mannheim, Viktoria Berlin/BFC Viktoria 1889, Karlsruher FV, Freiburger FC, Blau-Weiß 90 Berlin/Union 92 Berlin/Blau-Weiss 90 Berlin, Olympique Lillois, Roubaix-Tourcoing/CO Roubaix-Tourcoing,
     RC Roubaix, US Tourcoing/Tourcoing, Stade Français, Club Français, Standard Athletic Club/Standard AC, Stade Helvétique/Stade Helvétique de Marseille, Gallia Club Paris/Gallia Club,
     CA Paris-Charenton/CA Paris/Paris-Charenton, Saint-Raphaël
   `, `RB Leipzig, SC Freiburg, Dynamo Dresden, Union Berlin, Parma, Atalanta, Villarreal, Real Zaragoza, West Ham United, Southampton, Fulham, Rennes, Metz, Udinese, Celta Vigo, Espanyol`, "League champions"),

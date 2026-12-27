@@ -55,3 +55,15 @@ test("sequels can be written with words, digits or numerals, but never invented"
   expect(answer(films, "Rocky 4")).toBe("Rocky IV");
   expect(answer(films, "Shrek Nine")).toBe("miss");
 });
+
+test("a title, a year or saying it twice changes nothing", () => {
+  const peaks = list("A volcano", "Etna, Katmai, Vesuvius");
+  const noises = list("A noise an animal makes", "Moo, Quack, Baa");
+  const films = list("A haunted house film", "The Haunting, Psycho, Blade Runner 2049");
+  const winners = list("A person who won a Nobel Prize", "Erik Axel Karlfeldt, Marie Curie, Pierre Curie");
+  expect(answer(peaks, "Mount Katmai")).toBe("Katmai");
+  expect(answer(noises, "quack quack")).toBe("Quack");
+  expect(answer(films, "The Haunting 1963")).toBe("The Haunting");
+  expect(answer(films, "Blade Runner")).toBe("miss");
+  expect(answer(winners, "Erik Karlfeldt")).toBe("Erik Axel Karlfeldt");
+});
