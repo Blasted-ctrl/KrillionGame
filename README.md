@@ -1,6 +1,11 @@
 # KrillionGame
 made a new krillion for my friends since krillion is stupid with their words
 
-It's called **Faintest**. Help Glim the anglerfish hunt faint lights: six questions a night, and rarer right answers score higher. Typos are forgiven, and you get one overrule a night when the game is wrong.
+It's called **Paydirt**. Name something that fits the question, and the rarer your answer, the deeper Tuck the armadillo digs. Seven questions a day, themed digs, and Short Fuse: hot potato with dynamite for 2 to 8 friends.
 
-Open `index.html` to play. Questions live in `bank.js`, each list ordered from most obvious to rarest.
+```
+npm install
+npm run dev
+```
+
+Questions live in `src/data/packs`, each list ordered from most obvious to rarest. `npm test` checks them.
