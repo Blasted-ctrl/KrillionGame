@@ -232,9 +232,7 @@ const names = COUNTRIES.map((c) => c.name);
 const capitals = COUNTRIES.map((c) => c.capital);
 
 const pack: Question[] = [
-  where("A country in Africa", "name", "A"),
   where("A country in Asia", "name", "S"),
-  where("A country in Europe", "name", "E"),
   where("A country in North America or the Caribbean", "name", "N"),
   where("A country in Oceania", "name", "O"),
   where("A country with no coastline", "name", "l"),

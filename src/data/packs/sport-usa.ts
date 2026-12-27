@@ -67,7 +67,7 @@ const pack: Question[] = [
 
   list("A basketball word, move or bit of slang", `
     Dunk/Slam Dunk/Slam/Dunking/Slam Jam, Three-Pointer/Three/Three Pointer/3 Pointer/3-Pointer/Three Point Shot/Three Point Field Goal/Threes/Triple/Trey/3, Dribble/Dribbling, Rebound/Board/Rebounding/Boards, Layup/Lay-in/Lay Up, Pass/Passing, Free Throw/Foul Shot/Free Throws,
-    Shoot/Shot/Shooting, Hoop/Hoops/Ring, Foul/Personal Foul, Assist/Dime/Drop a Dime/Dish/Assists, Travelling/Traveling/Travel/Travels, Block/Blocked Shot/Swat/Shot Block, Crossover/Cross/Crossover Dribble, Alley-oop/Oop/Lob/Alley, Point Guard/PG/Floor General, Steal/Steals,
+    Shoot/Shot/Shooting, Hoop/Hoops/Ring, Foul/Personal Foul, Assist/Dime/Drop a Dime/Dish/Assists, Travelling/Traveling/Travel/Travels, Block/Blocked Shot/Swat/Shot Block, Crossover/Cross/Crossover Dribble, Alley-oop/Oop/Lob/Alley/Alley up, Point Guard/PG/Floor General, Steal/Steals,
     Swish/Nothing But Net, Buzzer Beater/Buzzer, Net, Ball/Basketball/Rock, Centre/Center/The Five/Big Man/Five, Basket/Bucket/Buckets, Double Dribble, Airball/Air Ball, Backboard/Glass, Court/Hardwood/Floor, Shooting Guard/SG/Off Guard/Two Guard, Power Forward/PF/The Four,
     Small Forward/SF/The Three Spot, Jump Shot/Jumper/J, Fadeaway/Fade/Fadeaway Jumper/Turnaround Fadeaway, Step Back/Stepback/Step Back Three, Defence/Defense/D, Half Court/Half Court Line/Midcourt/Half-Court Shot, Posterize/Poster/Posterise/Posterized/Posterizer/Put on a Poster,
     Triple-Double, Ankle Breaker/Break Ankles/Ankles/Broke His Ankles, Slam Dunk Contest/Dunk Contest, Tip-off/Tip/Opening Tip, Shot Clock/24 Second Clock/24 Seconds, Timeout/Time Out, Technical Foul/Tech/Technical, Double-Double, Fast Break/Break, Jump Ball/Held Ball,

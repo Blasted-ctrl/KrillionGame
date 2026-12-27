@@ -14,8 +14,8 @@ const pack: Question[] = [
     Live, Love, Them, Ween, Lush, Ride, Reef, Wire, Fuel, Kara, T-ara, BtoB, EXID, VIXX, TVXQ/DBSK/Tohoshinki, KARD, WayV, Tatu/t.A.T.u., 3OH3, Snap!,
     Nile, Ratt, W.A.S.P./WASP, Gwar, Eels, Saga, Gong, Poco, T'Pau, Isis, NERD/N.E.R.D., DNCE, LANY, CNCO, MKTO, MxPx, Cold, Soil, Dope, Down,
     Orgy, Nazz, Zapp, EPMD, Onyx, Goat, SB19, BINI, I-dle/idle, 1TYM, B1A4, AKMU/Akdong Musician, Kent, Kino, SMAP, GLAY, Maná, Pooh, Reik, Otep, Coil, Lamb, Mono, Luna, DIIV,
-    MUNA, VCHA, izna, BiSH, Keel, Rage, Kane, Riva, Sumo, Yuck, Koop, Nero, SASH!, Zwan, Tank, Fear, Hurt, Trio, Opus, Juli, CHAI, TISM, SOJA, Slot, Eloy, Snot, Mest, Gene, Skin, Wand, Unis, NEWS, Zone, Zard,
-    Aska, Aria, 1349, 1914, Doom, Mgła, Gåte, Elán, Otyg, Mucc, Azra, Kult, Dżem, MFSB, NRBQ, 5566, SNFU, TSOL/T.S.O.L., SR-71, Eve 6, JJ72,
+    MUNA, VCHA, izna, BiSH, Keel, Rage, Kane, Riva, Sumo, Yuck, Koop, Nero, SASH!, QWER, Zwan, Tank, Fear, Hurt, WJSN, Trio, Opus, Juli, CHAI, Next, Silk, Bond, TISM, Pond, SOJA, Slot, Eloy, Snot, Mest, Gene, Skin, Wand, Unis, NEWS, Zone, Zard,
+    Aska, Aria, 1349, 1914, Doom, Mgła, Gåte, Elán, Otyg, Mucc, Azra, Kult, Dżem, MFSB, NRBQ, 5566, SNFU, NEXZ, LUN8, XLOV, ARrC, AHOF, MCND, GWSN, Nell, LUCY, THE9, Shai, VAST, Chon, TOPS, Pile, Pain, Bane, Omen, Loop, Hood, Seam, Smog, Girl, Beak>, TWRP, UGLY, FEET, Tora, Vain, Riot, Lake, Echt, Dune, Ange, UZEB, TUBE, PMMP, dada, Envy, Slik, HANA, TSOL/T.S.O.L., SR-71, Eve 6, JJ72,
     Pg. 99, Ozma, DMA's, PNAU, KUKL, Rhye, Metz, Vola, Soen, Jesu, RPWL, Lard, Deus
   `, `Moby, Cher, Dido, Enya, Seal, Lulu, Nico, P!nk`, "Bands"),
   list("A Beatles song with a person's name in the title", `

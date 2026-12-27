@@ -210,7 +210,7 @@ const pack: Question[] = [
     Caqueta titi, Tenasserim lutung/Barbe's langur, Wied's marmoset, Vanzolini's saki
   `, `Lemur, Ring-tailed lemur, Loris, Slow loris, Bushbaby, Bush baby, Galago, Tarsier, Aye-aye, Sifaka, Indri, Potto, Bigfoot, King Kong, Sloth, Raccoon, Kinkajou, Meerkat, Squirrel, Guinea pig, Mandarin`, "Animals"),
   list("A breed of horse or pony", `
-    Shetland pony/Shetland, Clydesdale, Shire horse/Shire, Thoroughbred/Racehorse, Arabian/Arab/Arabian horse, Mustang, Appaloosa, Quarter Horse/American Quarter Horse/Quarter/American Quarter,
+    Shetland pony/Shetland, Clydesdale, Shire horse/Shire, Thoroughbred/Racehorse/Thorobred, Arabian/Arab/Arabian horse, Mustang, Appaloosa, Quarter Horse/American Quarter Horse/Quarter/American Quarter,
     Friesian, Welsh pony/Welsh/Welsh mountain pony/Welsh mountain, Paint horse/American Paint/American Paint Horse, Palomino, Lipizzaner/Lipizzan, Icelandic horse/Icelandic,
     Andalusian/Pure Spanish Horse/PRE/Pura Raza Espanola/Pure Spanish, Hanoverian, Connemara pony/Connemara, Exmoor pony/Exmoor, Dartmoor pony/Dartmoor, New Forest pony/New Forest, Morgan,
     Percheron, Miniature horse/Mini horse/American miniature horse/Miniature/Mini/American miniature, Tennessee Walker/Tennessee Walking Horse/Tennessee Walking,
